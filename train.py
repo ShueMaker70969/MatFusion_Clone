@@ -28,6 +28,15 @@ def override_pair(x: str) -> tuple[str, Any]:
 
 
 parser = argparse.ArgumentParser(description='Train an svbrdf model.')
+
+#Additional argument to save every N epochs
+parser.add_argument(
+    '--save_every_epoch',
+    type=int,
+    default=1,
+    help='Save checkpoint every N epochs (default=1)'
+)
+
 parser.add_argument('--dataset', type=Path, required=True)
 parser.add_argument('--mode', type=str, choices=default_modes.keys())
 parser.add_argument('--mode_json', type=Path)
@@ -197,6 +206,7 @@ for epoc_num in range(1, args.epocs+1):
     print(f'Finished epoc {epoc_num} after {current_step} steps ({training_frac*100:.0f}% training, {waiting_frac*100:.0f}% waiting).')
     print(f'Estimated completion {ctime(est_finish)}.')
 
-    train.save_training_checkpoint(checkpoint_path, step=train.current_step)
+    if epoc_num % args.save_every_epoch == 0:
+        train.save_training_checkpoint(checkpoint_path, step=train.current_step)
 
 train.save_training_checkpoint(checkpoint_path, step=train.current_step)
