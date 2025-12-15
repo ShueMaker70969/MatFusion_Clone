@@ -180,9 +180,12 @@ def generator_step_impl(gen_state, batch, key, mode):
     x, y, batch_shape = prepare_batch(batch, mode)
 
     if distributed:
-        x = common_utils.shard(x)
-        y = common_utils.shard(y)
-        loss_keys = jax.random.split(key, num=x.shape[0])
+        # Only shard if the array exists
+        x = common_utils.shard(x) if x is not None else None 
+        y = common_utils.shard(y) if y is not None else None 
+        # Split key across devices using batch size from y if x is None
+        num_devices = x.shape[0] if x is not None else y.shape[0]
+        loss_keys = jax.random.split(key, num=num_devices)
     else:
         loss_keys = key
     gen_state, loss = generator_training_step_impl(gen_state, x, y, loss_keys, dif)

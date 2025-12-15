@@ -1,0 +1,9 @@
+resolution: 128                # image resolution
+dirs:
+  - svbrdfs: /home/shumak/GRADUATE_STUDY/cc0_split_128_roughness_specular_gen/train       # path to your SVBRDF maps root
+    svbrdf_mode: "part/name_part"       # since you use separate folders per map type
+    texture_gamma: 2.2                  # or 1.0, see explanation above
+    metalness: false                    # you have diffuse/spec, no metalness map
+    count: 24025                        # (optional) number of materials
+loader: !Rasterized
+  distance: !gamma_sampled [2.0, 2.0]   # random camera distance distribution (as per paper)

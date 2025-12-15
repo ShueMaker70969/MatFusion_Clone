@@ -19,4 +19,4 @@ dependencies:
     - diffusers==0.20.0
     - lpips_jax==0.1.0
     - ipython==8.17.2
-    - opencv-python==4.8.1
+    - opencv-python==4.8.1.78

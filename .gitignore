@@ -5,3 +5,8 @@
 wandb/
 results/
 checkpoints
+
+#Here are additional git ignore for datasets I do not want to commit
+datasets/lookahead_real_inputs
+datasets/my_data
+datasets/test_svbrdfs
