@@ -1,0 +1,15 @@
+resolution: 128
+dirs:
+  - svbrdfs: /home/shumak/GRADUATE_STUDY/cc0_split_128_roughness_specular_gen/train       # path to your SVBRDF maps root
+    svbrdf_mode: "part/name_part"       # since you use separate folders per map type
+    texture_gamma: 2.2                  # or 1.0, see explanation above
+    renders: /home/shumak/GRADUATE_STUDY/cc0_split_128_roughness_specular_gen/train_renders
+    metalness: false                    # you have diffuse/spec, no metalness map
+    count: 24025   
+loader: !Rendered
+  # NOTE: train maps are all rendered at 53 degree FOV (distance = 2.0)
+  # we crop them by 75% which gives a 41.1 degree FOV (distance = 2.66)
+  crop: 0.75
+  #distance: 2.66
+  flash_weight: 0.0
+  other_weight: null
